@@ -6,7 +6,7 @@ import { ChevronDown, HelpCircle } from 'lucide-react'
 const faqs = [
   {
     q: 'Do I need an appointment to visit SkinCare Clinic?',
-    a: 'Yes, we recommend booking an appointment to ensure you receive dedicated time with Dr. Vaishali Gaikwad. You can book online through our website, call us, or message us on WhatsApp. Walk-ins are accommodated subject to availability.',
+    a: 'Yes, we recommend booking an appointment to ensure you receive dedicated time with Dr. Rajesh. You can book online through our website, call us, or message us on WhatsApp. Walk-ins are accommodated subject to availability.',
   },
   {
     q: 'Are laser treatments safe?',
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: 'Do you treat skin conditions in children?',
-    a: 'Yes, we have a dedicated Pediatric Dermatology service. Dr. Vaishali Gaikwad is experienced in treating skin conditions in children of all ages, including eczema, birthmarks, diaper rash, and other skin disorders in a child-friendly environment.',
+    a: 'Yes, we have a dedicated Pediatric Dermatology service. Dr. Rajesh is experienced in treating skin conditions in children of all ages, including eczema, birthmarks, diaper rash, and other skin disorders in a child-friendly environment.',
   },
 ]
 

@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { Zap } from 'lucide-react'
+import FloatingParticles from './FloatingParticles'
+import EnhancedCard from './EnhancedCard'
 
 // All images downloaded locally to /public/treatments/
 const gallery = [
@@ -51,15 +54,17 @@ const gallery = [
 export default function BeforeAfter() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
     <section
       id="gallery"
-      className="section-padding"
+      className="section-padding relative overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #fdf6f0 0%, #f8f4f0 100%)' }}
       ref={ref}
     >
-      <div className="container-custom">
+      <FloatingParticles count={15} size="small" speed="slow" colors={['#b76e79', '#d4a0a7']} />
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -79,19 +84,26 @@ export default function BeforeAfter() {
         {/* Gallery grid */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
           {gallery.map((item, i) => (
-            <motion.div
+            <EnhancedCard
               key={i}
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer"
-              style={{
-                boxShadow: '0 4px 20px rgba(183,110,121,0.1)',
-                border: '1px solid rgba(183,110,121,0.1)',
-                background: 'white',
-              }}
-              whileHover={{ y: -4, boxShadow: '0 20px 50px rgba(183,110,121,0.2)' }}
+              glowColor="#b76e79"
+              intensity="low"
+              enable3D={true}
             >
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: i * 0.08 }}
+                onHoverStart={() => setHoveredIndex(i)}
+                onHoverEnd={() => setHoveredIndex(null)}
+                className="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer"
+                style={{
+                  boxShadow: hoveredIndex === i ? '0 25px 60px rgba(183,110,121,0.25)' : '0 4px 20px rgba(183,110,121,0.1)',
+                  border: '1px solid rgba(183,110,121,0.1)',
+                  background: 'white',
+                  transition: 'all 0.4s ease',
+                }}
+              >
               {/* Before/After images */}
               <div className={`flex ${i % 3 === 0 ? 'h-64' : i % 3 === 1 ? 'h-48' : 'h-56'}`}>
                 {/* Before */}
@@ -109,9 +121,13 @@ export default function BeforeAfter() {
 
                 {/* Divider */}
                 <div className="w-0.5 bg-white/70 z-10 relative flex items-center justify-center flex-shrink-0">
-                  <div className="absolute w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-lg z-20">
-                    <span className="text-gray-500 text-xs font-bold">↔</span>
-                  </div>
+                  <motion.div
+                    className="absolute w-6 h-6 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center shadow-lg z-20"
+                    animate={hoveredIndex === i ? { scale: [1, 1.2, 1], rotate: 360 } : { scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <Zap className="w-3 h-3 text-white" fill="white" />
+                  </motion.div>
                 </div>
 
                 {/* After */}
@@ -158,7 +174,8 @@ export default function BeforeAfter() {
                   />
                 </div>
               </div>
-            </motion.div>
+              </motion.div>
+            </EnhancedCard>
           ))}
         </div>
 

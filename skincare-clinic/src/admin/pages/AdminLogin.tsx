@@ -51,7 +51,7 @@ export default function AdminLogin() {
                 style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.3)' }}>
                 <img
                   src="/Doc Image.jpg"
-                  alt="Dr. Vaishali Gaikwad"
+                  alt="Dr. Rajesh"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -60,7 +60,7 @@ export default function AdminLogin() {
               </span>
             </div>
             <div>
-              <p className="text-white font-bold text-base leading-tight">Dr. Vaishali Gaikwad</p>
+              <p className="text-white font-bold text-base leading-tight">Dr. Rajesh</p>
               <p className="text-white/60 text-xs mt-0.5">MD Dermatology · Skin & Hair Specialist</p>
               <span className="text-[10px] font-semibold text-rose-200 bg-white/10 px-2 py-0.5 rounded-full mt-1 inline-block">
                 ⭐ 4.9 · 5000+ Patients

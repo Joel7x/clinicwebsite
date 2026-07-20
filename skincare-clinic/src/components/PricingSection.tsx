@@ -8,7 +8,7 @@ const plans = [
     name: 'Consultation',
     price: '₹500',
     period: 'per visit',
-    desc: 'A thorough skin assessment with Dr. Vaishali Gaikwad and a personalized treatment recommendation.',
+    desc: 'A thorough skin assessment with Dr. Rajesh and a personalized treatment recommendation.',
     features: [
       'Full skin analysis',
       'Medical history review',
@@ -78,7 +78,7 @@ export default function PricingSection() {
             Simple, Transparent Pricing
           </h2>
           <p className="section-subtitle max-w-2xl mx-auto">
-            Choose the plan that fits your skin care journey. All packages include a consultation with Dr. Vaishali Gaikwad.
+            Choose the plan that fits your skin care journey. All packages include a consultation with Dr. Rajesh.
           </p>
         </motion.div>
 

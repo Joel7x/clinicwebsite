@@ -26,6 +26,8 @@ import type { Toast } from './components/ToastNotification'
 import AwardsStrip from './components/AwardsStrip'
 import TreatmentTimeline from './components/TreatmentTimeline'
 import BlogSection from './components/BlogSection'
+import TrustAndCare from './components/TrustAndCare'
+import DoctorIntro from './components/DoctorIntro'
 
 const AdminApp = lazy(() => import('./admin/AdminApp'))
 import { ToastContext } from './context/ToastContext'
@@ -50,7 +52,9 @@ function ClinicWebsite({
         <main className="pb-16 lg:pb-0">
           <Hero />
           <AwardsStrip />
+          <TrustAndCare />
           <About />
+          <DoctorIntro />
           <WhyChooseUs />
           <Services />
           <TreatmentCategories />

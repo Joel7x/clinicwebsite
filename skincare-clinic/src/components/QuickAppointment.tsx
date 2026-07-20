@@ -60,12 +60,12 @@ export default function QuickAppointment({ onBooked }: Props) {
       })
       const msg = encodeURIComponent(
         `Hello ${appt.fullName},\n\n` +
-        `Your appointment with Dr. Vaishali Gaikwad has been confirmed. ✅\n\n` +
+        `Your appointment with Dr. Rajesh has been confirmed. ✅\n\n` +
         `📅 Date: ${formattedDate}\n` +
         `🕐 Time: ${appt.timeSlot}\n` +
         `🎫 Token Number: ${appt.tokenNumber}\n` +
         `🔔 Currently Serving: ${state.currentServing || 'Queue not started yet'}\n\n` +
-        `Thank you for choosing Dr. Vaishali's SkinCare Clinic! ✨`
+        `Thank you for choosing Dr. Rajesh's SkinCare Clinic! ✨`
       )
       // Open WhatsApp directly — href avoids popup blocker
       window.location.href = `https://wa.me/91${appt.phone}?text=${msg}`

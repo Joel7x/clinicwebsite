@@ -8,7 +8,7 @@ const steps = [
     icon: Search,
     step: '01',
     title: 'Initial Consultation',
-    desc: 'A thorough skin assessment where Dr. Vaishali listens to your concerns and reviews your medical history.',
+    desc: 'A thorough skin assessment where Dr. Rajesh listens to your concerns and reviews your medical history.',
     color: '#b76e79',
     duration: '30–45 min',
   },

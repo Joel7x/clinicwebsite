@@ -5,6 +5,8 @@ import {
   Sparkles, Sun, Smile, Wind, Scissors, Brain,
   Palette, AlertCircle, Fingerprint, Shield, Baby, ChevronRight, Search, X
 } from 'lucide-react'
+import AnimatedBackground from './AnimatedBackground'
+import EnhancedCard from './EnhancedCard'
 
 // Stethoscope inline SVG
 function Stethoscope2({ className, style }: { className?: string; style?: React.CSSProperties }) {
@@ -50,8 +52,9 @@ export default function Services() {
   })
 
   return (
-    <section id="services" className="section-padding bg-white dark:bg-gray-950" ref={ref}>
-      <div className="container-custom">
+    <section id="services" className="section-padding bg-white dark:bg-gray-950 relative overflow-hidden" ref={ref}>
+      <AnimatedBackground variant="dots" />
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -124,27 +127,31 @@ export default function Services() {
 
         {/* Services grid with animated layout */}
         <LayoutGroup>
-          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 min-h-[200px]">
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 min-h-[200px]">
             <AnimatePresence mode="popLayout">
               {filtered.length > 0 ? filtered.map((service, i) => (
-                <motion.div
+                <EnhancedCard
                   key={service.title}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  onHoverStart={() => setHoveredIndex(i)}
-                  onHoverEnd={() => setHoveredIndex(null)}
-                  className="group relative rounded-2xl overflow-hidden cursor-pointer"
-                  style={{
-                    background: hoveredIndex === i ? `linear-gradient(135deg, ${service.color}15, ${service.color}08)` : 'white',
-                    border: hoveredIndex === i ? `1px solid ${service.color}30` : '1px solid #f0e8e8',
-                    boxShadow: hoveredIndex === i ? `0 20px 40px ${service.color}20` : '0 2px 15px rgba(0,0,0,0.04)',
-                    transform: hoveredIndex === i ? 'translateY(-6px)' : 'translateY(0)',
-                    transition: 'all 0.35s ease',
-                  }}
+                  glowColor={service.color}
+                  intensity="medium"
+                  enable3D={true}
                 >
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3 }}
+                    onHoverStart={() => setHoveredIndex(i)}
+                    onHoverEnd={() => setHoveredIndex(null)}
+                    className="group relative rounded-2xl overflow-hidden cursor-pointer"
+                    style={{
+                      background: hoveredIndex === i ? `linear-gradient(135deg, ${service.color}15, ${service.color}08)` : 'white',
+                      border: hoveredIndex === i ? `1px solid ${service.color}30` : '1px solid #f0e8e8',
+                      boxShadow: hoveredIndex === i ? `0 25px 50px ${service.color}25` : '0 2px 15px rgba(0,0,0,0.04)',
+                      transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+                    }}
+                  >
                   <div className="p-5">
                     {/* Category badge */}
                     <div className="flex items-center justify-between mb-3">
@@ -196,7 +203,21 @@ export default function Services() {
                     className="absolute bottom-0 left-0 right-0 h-0.5 transition-all duration-500"
                     style={{ background: `linear-gradient(90deg, ${service.color}, transparent)`, opacity: hoveredIndex === i ? 1 : 0 }}
                   />
+
+                  {/* Shimmer effect on hover */}
+                  {hoveredIndex === i && (
+                    <motion.div
+                      className="absolute inset-0 pointer-events-none"
+                      initial={{ x: '-100%' }}
+                      animate={{ x: '200%' }}
+                      transition={{ duration: 1.5, ease: 'easeInOut' }}
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${service.color}20, transparent)`,
+                      }}
+                    />
+                  )}
                 </motion.div>
+                </EnhancedCard>
               )) : (
                 <motion.div
                   key="empty"

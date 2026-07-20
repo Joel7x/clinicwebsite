@@ -2,6 +2,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
+import FloatingParticles from './FloatingParticles'
+import EnhancedCard from './EnhancedCard'
 
 const testimonials = [
   {
@@ -9,7 +11,7 @@ const testimonials = [
     location: 'Mumbai',
     rating: 5,
     treatment: 'Acne Treatment',
-    review: "Dr. Vaishali is absolutely amazing! I had been struggling with acne for years and after just 3 sessions, my skin transformed completely. She's not just a doctor but a true skin artist. The clinic is spotless and the staff is incredibly welcoming.",
+    review: "Dr. Rajesh is absolutely amazing! I had been struggling with acne for years and after just 3 sessions, my skin transformed completely. He's not just a doctor but a true skin artist. The clinic is spotless and the staff is incredibly welcoming.",
     avatar: 'PS',
     color: '#b76e79',
   },
@@ -27,7 +29,7 @@ const testimonials = [
     location: 'Nashik',
     rating: 5,
     treatment: 'Hair PRP Therapy',
-    review: "I was losing confidence due to hair loss. Dr. Vaishali recommended PRP therapy and after 6 sessions, I can see significant regrowth. The doctor is very professional and knowledgeable. The clinic environment feels premium and trustworthy.",
+    review: "I was losing confidence due to hair loss. Dr. Rajesh recommended PRP therapy and after 6 sessions, I can see significant regrowth. The doctor is very professional and knowledgeable. The clinic environment feels premium and trustworthy.",
     avatar: 'RM',
     color: '#6c3483',
   },
@@ -45,7 +47,7 @@ const testimonials = [
     location: 'Aurangabad',
     rating: 5,
     treatment: 'Anti-Aging Botox',
-    review: "I was nervous about Botox but Dr. Vaishali made me feel so comfortable and explained the entire process. The results are natural and beautiful, exactly what I wanted. I look refreshed, not overdone. Will definitely return!",
+    review: "I was nervous about Botox but Dr. Rajesh made me feel so comfortable and explained the entire process. The results are natural and beautiful, exactly what I wanted. I look refreshed, not overdone. Will definitely return!",
     avatar: 'DP',
     color: '#1abc9c',
   },
@@ -106,13 +108,26 @@ export default function Testimonials() {
       style={{ background: 'linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 50%, #0d1b2a 100%)' }}
       ref={ref}
     >
-      {/* BG */}
+      {/* BG with animated elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #b76e79, transparent)' }} />
-        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #2e86c1, transparent)' }} />
+        <motion.div 
+          className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 animate-blob"
+          style={{ background: 'radial-gradient(circle, #b76e79, transparent)' }} 
+        />
+        <motion.div 
+          className="absolute bottom-0 left-0 w-72 h-72 rounded-full opacity-10 animate-blob"
+          style={{ background: 'radial-gradient(circle, #2e86c1, transparent)', animationDelay: '3s' }} 
+        />
+        <motion.div 
+          className="absolute top-1/2 left-1/2 w-64 h-64 rounded-full opacity-5 animate-blob"
+          style={{ 
+            background: 'radial-gradient(circle, #d4a0a7, transparent)',
+            animationDelay: '5s',
+            transform: 'translate(-50%, -50%)',
+          }} 
+        />
       </div>
+      <FloatingParticles count={20} size="small" speed="slow" colors={['#b76e79', '#2e86c1', '#d4a0a7']} />
 
       <div className="container-custom relative z-10">
         {/* Header */}
@@ -150,19 +165,26 @@ export default function Testimonials() {
         {/* Desktop: 3 cards, Mobile: 1 card */}
         <div className="hidden lg:grid grid-cols-3 gap-6 mb-8">
           {visible.map((testimonial, i) => (
-            <motion.div
+            <EnhancedCard
               key={current + i}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative rounded-2xl p-6 ${i === 1 ? 'scale-105 z-10' : 'scale-100 opacity-90'}`}
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                backdropFilter: 'blur(10px)',
-                transition: 'all 0.3s ease',
-              }}
+              glowColor={testimonial.color}
+              intensity={i === 1 ? 'high' : 'low'}
+              enable3D={true}
             >
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className={`relative rounded-2xl p-6 ${i === 1 ? 'scale-105 z-10' : 'scale-100 opacity-90'}`}
+                style={{
+                  background: i === 1 
+                    ? 'rgba(255,255,255,0.08)' 
+                    : 'rgba(255,255,255,0.05)',
+                  border: `1px solid ${i === 1 ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.1)'}`,
+                  backdropFilter: 'blur(10px)',
+                  transition: 'all 0.3s ease',
+                }}
+              >
               <Quote
                 className="w-8 h-8 mb-4 opacity-40"
                 style={{ color: testimonial.color }}
@@ -196,11 +218,12 @@ export default function Testimonials() {
                 </div>
               </div>
             </motion.div>
+            </EnhancedCard>
           ))}
         </div>
 
         {/* Mobile: single card */}
-        <div className="lg:hidden mb-8">
+        <div className="lg:hidden mb-8 px-4 sm:px-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -208,7 +231,7 @@ export default function Testimonials() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -direction * 50 }}
               transition={{ duration: 0.4 }}
-              className="rounded-2xl p-6"
+              className="rounded-2xl p-4 sm:p-6"
               style={{
                 background: 'rgba(255,255,255,0.05)',
                 border: '1px solid rgba(255,255,255,0.1)',

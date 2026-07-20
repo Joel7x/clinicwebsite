@@ -7,7 +7,7 @@ const features = [
   {
     icon: Video,
     title: 'Video Consultation',
-    desc: 'Face-to-face consultation with Dr. Vaishali from the comfort of your home via secure video call.',
+    desc: 'Face-to-face consultation with Dr. Rajesh from the comfort of your home via secure video call.',
     color: '#1a5276',
     gradient: 'linear-gradient(135deg, #1a5276, #2e86c1)',
     badge: 'Most Popular',

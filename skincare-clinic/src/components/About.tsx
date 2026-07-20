@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { Award, Users, Star, CheckCircle2, Stethoscope } from 'lucide-react'
 import { useCountUp } from '../hooks/useCountUp'
+import AnimatedBackground from './AnimatedBackground'
+import EnhancedCard from './EnhancedCard'
 
 const credentials = [
   'MD Dermatology — MUHS',
@@ -35,8 +37,9 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="about" className="section-padding bg-white dark:bg-gray-950" ref={ref}>
-      <div className="container-custom">
+    <section id="about" className="section-padding bg-white dark:bg-gray-950 relative overflow-hidden" ref={ref}>
+      <AnimatedBackground variant="mesh" />
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -46,7 +49,7 @@ export default function About() {
         >
           <span className="badge badge-rose mb-4">About the Doctor</span>
           <h2 className="section-title gradient-text-blue dark:text-white mb-4">
-            Meet Dr. Vaishali Gaikwad
+            Meet Dr. Rajesh
           </h2>
           <p className="section-subtitle max-w-2xl mx-auto">
             A leading dermatologist with over a decade of expertise in medical and cosmetic dermatology.
@@ -60,14 +63,15 @@ export default function About() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div
-              className="relative rounded-3xl overflow-hidden"
-              style={{
-                background: 'linear-gradient(135deg, #fdf6f0 0%, #f8f4f0 100%)',
-                boxShadow: '0 20px 60px rgba(183,110,121,0.12)',
-                border: '1px solid rgba(183,110,121,0.1)',
-              }}
-            >
+            <EnhancedCard glowColor="#b76e79" intensity="medium" enable3D={true}>
+              <div
+                className="relative rounded-3xl overflow-hidden"
+                style={{
+                  background: 'linear-gradient(135deg, #fdf6f0 0%, #f8f4f0 100%)',
+                  boxShadow: '0 20px 60px rgba(183,110,121,0.12)',
+                  border: '1px solid rgba(183,110,121,0.1)',
+                }}
+              >
               {/* Image area with clip-path reveal */}
               <motion.div
                 initial={{ clipPath: 'inset(0 100% 0 0)' }}
@@ -78,9 +82,9 @@ export default function About() {
               >
                 {/* Actual doctor photo */}
                 <img
-                  src="/Doc Image.jpg"
-                  alt="Dr. Vaishali Gaikwad"
-                  className="w-full h-full object-cover object-top"
+                  src="/doctor-new.png"
+                  alt="Dr. Rajesh"
+                  className="w-full h-full object-cover object-center"
                   style={{ filter: 'brightness(0.95)' }}
                 />
                 {/* Subtle gradient overlay at bottom */}
@@ -101,7 +105,7 @@ export default function About() {
                     className="text-2xl font-bold text-gray-900 mb-1"
                     style={{ fontFamily: 'Playfair Display, serif' }}
                   >
-                    Dr. Vaishali Gaikwad
+                    Dr. Rajesh
                   </h3>
                   <p className="text-rose-600 font-semibold">MD Dermatology</p>
                   <p className="text-gray-500 text-sm">Skin & Hair Specialist</p>
@@ -137,6 +141,7 @@ export default function About() {
                 </div>
               </div>
             </div>
+            </EnhancedCard>
           </motion.div>
 
           {/* Right content */}
@@ -155,9 +160,9 @@ export default function About() {
             </h2>
 
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-5">
-              Dr. Vaishali Gaikwad specializes in advanced dermatology, cosmetic procedures, acne management,
+              Dr. Rajesh specializes in advanced dermatology, cosmetic procedures, acne management,
               anti-aging treatments, hair restoration, and laser therapies. With over a decade of experience,
-              she combines medical excellence with a compassionate approach.
+              he combines medical excellence with a compassionate approach.
             </p>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
               Her expertise spans across medical and cosmetic dermatology, ensuring each patient receives
@@ -167,13 +172,13 @@ export default function About() {
             {/* Animated stat cards (mod #4) */}
             <div className="grid grid-cols-2 gap-4 mb-8">
               {statCards.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.6 + i * 0.1 }}
-                  className="glass-card rounded-2xl p-4 flex items-center gap-3 card-hover"
-                >
+                <EnhancedCard key={i} glowColor="#b76e79" intensity="low" enable3D={true}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={inView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.6 + i * 0.1 }}
+                    className="glass-card rounded-2xl p-4 flex items-center gap-3"
+                  >
                   <div
                     className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
                     style={{ background: 'linear-gradient(135deg, #b76e79, #8b4a52)' }}
@@ -191,22 +196,27 @@ export default function About() {
                     <div className="text-xs text-gray-500">{stat.label}</div>
                   </div>
                 </motion.div>
+                </EnhancedCard>
               ))}
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <button
+              <motion.button
                 onClick={() => document.getElementById('appointment')?.scrollIntoView({ behavior: 'smooth' })}
                 className="btn-primary"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 Book Consultation
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
                 className="btn-outline"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 View Services
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>

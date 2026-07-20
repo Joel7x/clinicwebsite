@@ -48,7 +48,7 @@ export default function LoadingScreen() {
             transition={{ delay: 0.5 }}
             className="text-rose-300 text-sm tracking-widest uppercase mt-1"
           >
-            Dr. Vaishali Gaikwad
+            Dr. Rajesh
           </motion.p>
         </div>
 

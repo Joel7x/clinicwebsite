@@ -14,7 +14,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 const quickMessages = [
   { text: 'Book an appointment', msg: 'Hello! I would like to book an appointment at SkinCare Clinic.' },
   { text: 'Ask about treatments', msg: 'Hi! I have a question about your skin treatments.' },
-  { text: 'Get a consultation', msg: 'Hello! I am interested in an online consultation with Dr. Vaishali Gaikwad.' },
+  { text: 'Get a consultation', msg: 'Hello! I am interested in an online consultation with Dr. Rajesh.' },
 ]
 
 export default function WhatsAppFloat() {
@@ -49,7 +49,7 @@ export default function WhatsAppFloat() {
               <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white/40 flex-shrink-0">
                 <img
                   src="/Doc Image.jpg"
-                  alt="Dr. Vaishali Gaikwad"
+                  alt="Dr. Rajesh"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -72,7 +72,7 @@ export default function WhatsAppFloat() {
             {/* Chat bubble */}
             <div className="p-4" style={{ background: '#ECE5DD' }}>
               <div className="bg-white rounded-xl rounded-tl-none px-3 py-2.5 text-sm text-gray-700 shadow-sm max-w-[85%]">
-                <p className="font-semibold text-green-700 text-xs mb-1">Dr. Vaishali Gaikwad</p>
+                <p className="font-semibold text-green-700 text-xs mb-1">Dr. Rajesh</p>
                 Hello! 👋 How can we help you today? Choose an option below or type your message.
                 <p className="text-gray-400 text-xs mt-1 text-right">
                   {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}

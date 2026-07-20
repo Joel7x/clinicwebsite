@@ -104,7 +104,7 @@ export default function AppointmentBooking() {
   }
 
   const handleWhatsApp = () => {
-    const msg = encodeURIComponent('Hello Dr. Vaishali Gaikwad, I would like to book an appointment at SkinCare Clinic.')
+    const msg = encodeURIComponent('Hello Dr. Rajesh, I would like to book an appointment at SkinCare Clinic.')
     window.open(`https://wa.me/917447665524?text=${msg}`, '_blank')
   }
 
@@ -148,7 +148,7 @@ export default function AppointmentBooking() {
               <span className="gradient-text block">Radiant Skin Starts Here</span>
             </h2>
             <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-8">
-              Book your consultation with Dr. Vaishali Gaikwad today. Choose your preferred date,
+              Book your consultation with Dr. Rajesh today. Choose your preferred date,
               time, and consultation type for a personalized treatment experience.
             </p>
 

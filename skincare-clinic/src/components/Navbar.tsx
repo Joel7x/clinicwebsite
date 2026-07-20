@@ -73,7 +73,7 @@ export default function Navbar({ darkMode, showBanner = false }: Props) {
                 SkinCare Clinic
               </div>
               <div className={`text-xs transition-colors ${scrolled ? 'text-rose-500' : 'text-rose-300'}`}>
-                Dr. Vaishali Gaikwad
+                Dr. Rajesh
               </div>
             </div>
           </motion.button>

@@ -141,47 +141,86 @@ export default function ClinicFacilities() {
           ))}
         </div>
 
-        {/* Stats section */}
+        {/* Stats section with doctor-patient image */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.6 }}
-          className="mt-14 rounded-3xl overflow-hidden"
-          style={{
-            background: 'linear-gradient(135deg, #fdf6f0 0%, #ede8e2 100%)',
-            border: '1px solid rgba(183,110,121,0.1)',
-          }}
+          className="mt-14 grid lg:grid-cols-2 gap-8 items-center"
         >
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-rose-100">
-            {[
-              { value: '10+', label: 'Years of Excellence' },
-              { value: '5,000+', label: 'Happy Patients' },
-              { value: '20+', label: 'Treatment Types' },
-              { value: '4.9★', label: 'Google Rating' },
-            ].map((stat, i) => (
-              <motion.div
-                key={i}
-                className="p-6 text-center"
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ delay: 0.7 + i * 0.1 }}
-              >
-                <div
-                  className="text-3xl md:text-4xl font-bold mb-1"
-                  style={{
-                    background: 'linear-gradient(135deg, #b76e79, #8b4a52)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                    fontFamily: 'Playfair Display, serif',
-                  }}
+          {/* Doctor-Patient Image */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="relative rounded-3xl overflow-hidden group"
+            style={{
+              boxShadow: '0 20px 60px rgba(183,110,121,0.15)',
+            }}
+          >
+            <img
+              src="/doctor-with-patient.png"
+              alt="Dr. Rajesh consulting with patient"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              style={{ minHeight: '400px' }}
+            />
+            <div 
+              className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            />
+            <div className="absolute bottom-6 left-6 right-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+              <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Personalized Care
+              </h3>
+              <p className="text-sm text-white/90">
+                Every patient receives individualized attention and customized treatment plans
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Stats Grid */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="rounded-3xl overflow-hidden"
+            style={{
+              background: 'linear-gradient(135deg, #fdf6f0 0%, #ede8e2 100%)',
+              border: '1px solid rgba(183,110,121,0.1)',
+            }}
+          >
+            <div className="grid grid-cols-2 divide-x divide-y divide-rose-100">
+              {[
+                { value: '10+', label: 'Years of Excellence', icon: '🏆' },
+                { value: '5,000+', label: 'Happy Patients', icon: '😊' },
+                { value: '20+', label: 'Treatment Types', icon: '💉' },
+                { value: '4.9★', label: 'Google Rating', icon: '⭐' },
+              ].map((stat, i) => (
+                <motion.div
+                  key={i}
+                  className="p-8 text-center hover:bg-white/50 transition-colors duration-300 cursor-default"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={inView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.9 + i * 0.1 }}
+                  whileHover={{ scale: 1.05 }}
                 >
-                  {stat.value}
-                </div>
-                <div className="text-gray-500 text-sm">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
+                  <div className="text-4xl mb-3">{stat.icon}</div>
+                  <div
+                    className="text-3xl md:text-4xl font-bold mb-2"
+                    style={{
+                      background: 'linear-gradient(135deg, #b76e79, #8b4a52)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                      fontFamily: 'Playfair Display, serif',
+                    }}
+                  >
+                    {stat.value}
+                  </div>
+                  <div className="text-gray-500 text-sm font-medium">{stat.label}</div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

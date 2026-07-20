@@ -93,7 +93,7 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-screen flex items-center overflow-hidden pt-20 lg:pt-24"
+      className="relative min-h-screen flex items-center overflow-hidden pt-20 lg:pt-24 px-4 sm:px-6"
       style={{ background: 'linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 30%, #1a5276 65%, #1e6f8a 100%)' }}
     >
       {/* Noise texture overlay (mod #8) */}
@@ -111,7 +111,7 @@ export default function Hero() {
         <motion.div
           animate={reduced ? {} : { scale: [1, 1.15, 1], opacity: [0.15, 0.22, 0.15] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-1/4 -right-1/4 w-[800px] h-[800px] rounded-full"
+          className="absolute -top-1/4 -right-1/4 w-[800px] h-[800px] rounded-full animate-blob"
           style={{
             background: 'radial-gradient(circle, rgba(183,110,121,0.3) 0%, transparent 70%)',
             x: orb1X,
@@ -121,11 +121,12 @@ export default function Hero() {
         <motion.div
           animate={reduced ? {} : { scale: [1.2, 1, 1.2], opacity: [0.1, 0.18, 0.1] }}
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] rounded-full"
+          className="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] rounded-full animate-blob"
           style={{
             background: 'radial-gradient(circle, rgba(46,134,193,0.25) 0%, transparent 70%)',
             x: orb2X,
             y: orb2Y,
+            animationDelay: '2s',
           }}
         />
 
@@ -139,18 +140,33 @@ export default function Hero() {
         />
 
         {/* Floating particles */}
-        {!reduced && [...Array(8)].map((_, i) => (
+        {!reduced && [...Array(12)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute rounded-full bg-white/15"
+            className="absolute rounded-full animate-glow-pulse"
             style={{
-              width: `${4 + (i % 3) * 3}px`,
-              height: `${4 + (i % 3) * 3}px`,
-              top: `${15 + i * 9}%`,
-              left: `${8 + i * 11}%`,
+              width: `${4 + (i % 4) * 3}px`,
+              height: `${4 + (i % 4) * 3}px`,
+              top: `${15 + i * 7}%`,
+              left: `${8 + i * 8}%`,
+              background: i % 2 === 0 
+                ? 'radial-gradient(circle, rgba(183,110,121,0.6), transparent)'
+                : 'radial-gradient(circle, rgba(46,134,193,0.5), transparent)',
+              boxShadow: i % 2 === 0
+                ? '0 0 20px rgba(183,110,121,0.4)'
+                : '0 0 20px rgba(46,134,193,0.4)',
             }}
-            animate={{ y: [-12, 12, -12], opacity: [0.15, 0.55, 0.15] }}
-            transition={{ duration: 3.5 + i * 0.6, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}
+            animate={{ 
+              y: [-15, 15, -15], 
+              opacity: [0.2, 0.7, 0.2],
+              scale: [1, 1.3, 1],
+            }}
+            transition={{ 
+              duration: 4 + i * 0.5, 
+              repeat: Infinity, 
+              ease: 'easeInOut', 
+              delay: i * 0.3 
+            }}
           />
         ))}
       </div>
@@ -178,22 +194,23 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-3 text-shadow"
-              style={{ fontFamily: 'Playfair Display, serif' }}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-3"
+              style={{ 
+                fontFamily: 'Playfair Display, serif',
+                textShadow: '0 4px 30px rgba(0, 0, 0, 0.4)',
+              }}
             >
-              Healthy Skin.{' '}
+              <span className="text-white">
+                Healthy Skin.{' '}
+              </span>
               <span
-                className="block"
-                style={{
-                  background: 'linear-gradient(135deg, #d4a0a7, #b76e79)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
+                className="block text-gradient-animated"
               >
                 Timeless
               </span>
-              Confidence.
+              <span className="text-white">
+                Confidence.
+              </span>
             </motion.h1>
 
             {/* Typewriter (mod #6) */}
@@ -203,7 +220,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="text-lg text-white/60 mb-2 font-medium"
             >
-              Dr. Vaishali Gaikwad · <Typewriter />
+              Dr. Rajesh · <Typewriter />
             </motion.div>
 
             {/* Subheading */}
@@ -211,10 +228,10 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.7 }}
-              className="text-base text-white/65 leading-relaxed mb-8 max-w-lg"
+              className="text-sm sm:text-base text-white/65 leading-relaxed mb-6 sm:mb-8 max-w-lg"
             >
               Expert dermatology and advanced skin treatments by{' '}
-              <span className="text-rose-300 font-semibold">Dr. Vaishali Gaikwad</span>.
+              <span className="text-rose-300 font-semibold">Dr. Rajesh</span>.
               Personalized care for your skin's health and beauty.
             </motion.p>
 
@@ -225,13 +242,23 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.9 }}
               className="flex flex-wrap gap-4 mb-12"
             >
-              <button onClick={() => scrollTo('appointment')} className="btn-primary text-base">
+              <motion.button 
+                onClick={() => scrollTo('appointment')} 
+                className="btn-primary text-base"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
                 <Calendar className="w-5 h-5" />
                 Book Appointment
-              </button>
-              <button onClick={() => scrollTo('services')} className="btn-secondary text-base">
+              </motion.button>
+              <motion.button 
+                onClick={() => scrollTo('services')} 
+                className="btn-secondary text-base"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
                 Explore Treatments
-              </button>
+              </motion.button>
             </motion.div>
 
             {/* Feature badges */}
@@ -239,7 +266,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 1.1 }}
-              className="grid grid-cols-2 gap-3"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
             >
               {features.map((feat, i) => (
                 <motion.div
@@ -289,14 +316,14 @@ export default function Hero() {
                   <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-white/30"
                     style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.3)' }}>
                     <img
-                      src="/Doc Image.jpg"
-                      alt="Dr. Vaishali Gaikwad"
-                      className="w-full h-full object-cover object-top"
+                      src="/doctor-new.png"
+                      alt="Dr. Rajesh"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                   <div className="text-center">
                     <p className="text-white font-bold text-xl" style={{ fontFamily: 'Playfair Display, serif' }}>
-                      Dr. Vaishali Gaikwad
+                      Dr. Rajesh
                     </p>
                     <p className="text-rose-300 text-sm">MD Dermatology</p>
                   </div>

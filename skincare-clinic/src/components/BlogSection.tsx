@@ -33,7 +33,7 @@ const posts = [
   },
   {
     title: 'How to Build the Perfect Skincare Routine',
-    excerpt: 'From cleanser to SPF — Dr. Vaishali\'s expert guide to building a dermatologist-approved daily skincare routine.',
+    excerpt: 'From cleanser to SPF — Dr. Rajesh\'s expert guide to building a dermatologist-approved daily skincare routine.',
     category: 'Skin Care',
     date: 'Apr 15, 2024',
     readTime: '7 min read',

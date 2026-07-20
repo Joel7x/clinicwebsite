@@ -28,12 +28,12 @@ export default function TVScreen() {
             style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.3)' }}>
             <img
               src="/Doc Image.jpg"
-              alt="Dr. Vaishali Gaikwad"
+              alt="Dr. Rajesh"
               className="w-full h-full object-cover object-top"
             />
           </div>
           <div>
-            <p className="text-white font-bold text-lg leading-none">Dr. Vaishali's SkinCare Clinic</p>
+            <p className="text-white font-bold text-lg leading-none">Dr. Rajesh's SkinCare Clinic</p>
             <p className="text-white/50 text-sm">Live Queue Display</p>
           </div>
         </div>

@@ -56,7 +56,7 @@ export default function Footer() {
                 style={{ boxShadow: '0 2px 10px rgba(183,110,121,0.3)' }}>
                 <img
                   src="/Doc Image.jpg"
-                  alt="Dr. Vaishali Gaikwad"
+                  alt="Dr. Rajesh"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -67,7 +67,7 @@ export default function Footer() {
                 >
                   SkinCare Clinic
                 </div>
-                <div className="text-rose-400 text-xs">Dr. Vaishali Gaikwad</div>
+                <div className="text-rose-400 text-xs">Dr. Rajesh</div>
               </div>
             </div>
 
@@ -179,7 +179,7 @@ export default function Footer() {
               }}
             >
               <p className="text-white/60 text-xs leading-relaxed mb-4">
-                Ready to start your skin transformation? Book a consultation with Dr. Vaishali Gaikwad today.
+                Ready to start your skin transformation? Book a consultation with Dr. Rajesh today.
               </p>
               <button
                 onClick={() => scrollTo('#appointment')}
